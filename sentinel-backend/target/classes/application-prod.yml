@@ -1,0 +1,57 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  tomcat:
+    basedir: /tmp/sentinel-tomcat
+    max-threads: 200
+    min-spare-threads: 10
+
+spring:
+  application:
+    name: sentinel-ai
+  datasource:
+    # 使用 Docker Compose 中 MySQL 服务名 sentinel-mysql 作为主机
+    url: jdbc:mysql://sentinel-mysql:3306/sentinel_ai?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: sentinel
+    password: ${MYSQL_PASSWORD:Sentinel@2024!}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.sentinel.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    # 生产环境关闭 SQL 日志
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+jwt:
+  secret: ${JWT_SECRET:sentinel-ai-secret-key-2024-very-long-secret-for-jwt-signing-must-be-at-least-256-bits}
+  expiration: 86400000
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.sentinel: INFO
+    org.springframework.security: WARN
+  file:
+    name: /app/logs/sentinel.log

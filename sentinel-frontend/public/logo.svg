@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <!-- 主渐变 - 深蓝到青色 -->
+    <linearGradient id="mainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0A84FF;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#00D4FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#5E5CE6;stop-opacity:1" />
+    </linearGradient>
+    <!-- 内部光晕 -->
+    <radialGradient id="innerGlow" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:0" />
+    </radialGradient>
+    <!-- 外部发光 -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 背景圆角矩形 -->
+  <rect x="4" y="4" width="56" height="56" rx="14" ry="14" fill="url(#mainGradient)"/>
+  
+  <!-- 内部光晕层 -->
+  <rect x="4" y="4" width="56" height="56" rx="14" ry="14" fill="url(#innerGlow)"/>
+  
+  <!-- 盾牌外形 - Sentinel 守护者 -->
+  <path d="M32 10 L48 18 L48 32 C48 42 40 50 32 54 C24 50 16 42 16 32 L16 18 Z" 
+        fill="none" 
+        stroke="rgba(255,255,255,0.9)" 
+        stroke-width="2.5" 
+        stroke-linejoin="round"
+        filter="url(#glow)"/>
+  
+  <!-- 盾牌内部 S 字母 - 用数据节点构成 -->
+  <!-- S 的上半部分节点 -->
+  <circle cx="32" cy="20" r="2.5" fill="white"/>
+  <circle cx="26" cy="22" r="2" fill="rgba(255,255,255,0.8)"/>
+  <circle cx="38" cy="22" r="2" fill="rgba(255,255,255,0.8)"/>
+  
+  <!-- S 的中间节点 -->
+  <circle cx="28" cy="28" r="2.5" fill="white"/>
+  <circle cx="36" cy="32" r="2.5" fill="white"/>
+  
+  <!-- S 的下半部分节点 -->
+  <circle cx="32" cy="40" r="2.5" fill="white"/>
+  <circle cx="26" cy="38" r="2" fill="rgba(255,255,255,0.8)"/>
+  <circle cx="38" cy="38" r="2" fill="rgba(255,255,255,0.8)"/>
+  
+  <!-- 连接线 - 神经网络风格 -->
+  <line x1="32" y1="20" x2="26" y2="22" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+  <line x1="32" y1="20" x2="38" y2="22" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+  <line x1="26" y1="22" x2="28" y2="28" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+  <line x1="28" y1="28" x2="36" y2="32" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+  <line x1="36" y1="32" x2="32" y2="40" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+  <line x1="32" y1="40" x2="26" y2="38" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+  <line x1="32" y1="40" x2="38" y2="38" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+  
+  <!-- 数据流动点 - 代表实时交易 -->
+  <circle cx="22" cy="30" r="1.5" fill="rgba(255,255,255,0.6)"/>
+  <circle cx="42" cy="30" r="1.5" fill="rgba(255,255,255,0.6)"/>
+  
+  <!-- 趋势线 - 代表量化交易 -->
+  <polyline points="20,44 24,40 28,42 32,36 36,38 40,34 44,36" 
+            fill="none" 
+            stroke="rgba(255,255,255,0.4)" 
+            stroke-width="1.5" 
+            stroke-linecap="round" 
+            stroke-linejoin="round"/>
+</svg>
